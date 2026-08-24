@@ -129,6 +129,29 @@ curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/
 
 This repository includes a committed Cursor project rule ([`.cursor/rules/karpathy-guidelines.mdc`](.cursor/rules/karpathy-guidelines.mdc)) so the same guidelines apply when you open the project in Cursor. See **[CURSOR.md](CURSOR.md)** for setup, using the rule in other projects, and how this relates to Claude Code.
 
+## Enhanced Codex and Claude Variant
+
+This fork also packages [`skills/karpathy-skills`](skills/karpathy-skills) as a cross-agent variant with behavior evaluation, retained trend dashboards, guarded baseline promotion, verified rollback, and a lightweight maintenance self-test. The original Claude plugin remains unchanged.
+
+Install it into both Codex and Claude:
+
+```bash
+./scripts/install-cross-agent.sh
+```
+
+An existing installation is never overwritten silently. To upgrade while preserving the previous Codex installation as a timestamped backup:
+
+```bash
+./scripts/install-cross-agent.sh --replace
+```
+
+Verify the packaged maintenance contracts without invoking an agent or model:
+
+```bash
+skills/karpathy-skills/scripts/self-test.py
+scripts/self-test-install.sh
+```
+
 ## Key Insight
 
 From Andrej:

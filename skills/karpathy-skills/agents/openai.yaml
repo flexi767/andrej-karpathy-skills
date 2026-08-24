@@ -1,0 +1,4 @@
+interface:
+  display_name: "Karpathy Skills"
+  short_description: "Keep coding changes simple, surgical, and verified"
+  default_prompt: "Use $karpathy-skills to complete this coding task with explicit assumptions, minimal scope, and verification."
