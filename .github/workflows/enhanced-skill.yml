@@ -1,0 +1,56 @@
+name: Enhanced skill validation
+
+on:
+  push:
+    paths:
+      - ".github/workflows/enhanced-skill.yml"
+      - "scripts/**"
+      - "skills/karpathy-skills/**"
+  pull_request:
+    paths:
+      - ".github/workflows/enhanced-skill.yml"
+      - "scripts/**"
+      - "skills/karpathy-skills/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: enhanced-skill-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate shell scripts
+        run: |
+          set -euo pipefail
+          shellcheck scripts/*.sh skills/karpathy-skills/scripts/*.sh
+          for script in scripts/*.sh skills/karpathy-skills/scripts/*.sh; do
+            sh -n "$script"
+          done
+
+      - name: Validate Python syntax
+        run: |
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+
+          for source in Path("skills/karpathy-skills/scripts").glob("*.py"):
+              ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
+          PY
+
+      - name: Test cross-agent installer
+        run: scripts/self-test-install.sh
+
+      - name: Test maintenance contracts
+        run: skills/karpathy-skills/scripts/self-test.py
+
+      - name: Check upstream skill drift
+        run: skills/karpathy-skills/scripts/check-upstream.sh
