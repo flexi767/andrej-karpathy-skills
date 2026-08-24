@@ -156,7 +156,7 @@ results_file="$staging_dir/results.jsonl"
 report_file="$staging_dir/report.json"
 log_file="$staging_dir/run.log"
 
-# shellcheck disable=SC2329 # Invoked through trap.
+# shellcheck disable=SC2317,SC2329 # Invoked through trap.
 cleanup() {
   status=$?
   if [ -d "$staging_dir" ]; then
